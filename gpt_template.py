@@ -156,7 +156,6 @@ def get_dataset(
     train_dataset = CharDataset(data[:n], block_size)
     val_dataset   = CharDataset(data[n:], block_size)
     return train_dataset, val_dataset, vocab_size, stoi, itos
-    raise NotImplementedError
 
 
 # ---------------------------------------------------------------------------
@@ -466,7 +465,70 @@ def train_model(
     dict : the training log (same as what is written to log_path)
     """
     # TODO 1.5: implement
-    raise NotImplementedError
+    os.makedirs(checkpoint_dir, exist_ok=True)
+    optimizer= torch.optim.AdamW(model.parameters(),lr=config["lr"],weight_decay=1e-2)
+    scheduler= torch.optim.lr_scheduler.CosineAnnealingLR(optimizer,T_max=config["epochs"])
+    history= []
+    for epoch in range(1,config["epochs"] + 1):
+        model.train()
+        loader= DataLoader(train_dataset,batch_size=config["batch_size"],shuffle=True)
+        loaderiter= iter(loader)
+        t0= time.time()
+        trainlosssum, steps = 0.0, 0
+        while steps < config["steps_per_epoch"]:
+            try:
+                x,y= next(loaderiter)
+            except StopIteration:
+                loaderiter= iter(loader)
+                x,y= next(loaderiter)
+            logits= model(x)
+            B,T,V= logits.shape
+            loss= F.cross_entropy(logits.view(B*T,V), y.view(B*T))
+            optimizer.zero_grad()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(),1.0)
+            optimizer.step()
+            trainlosssum += loss.item()
+            steps += 1
+        scheduler.step()
+        train_loss= trainlosssum / steps
+        model.eval()
+        valloader= DataLoader(val_dataset,batch_size=config["batch_size"],shuffle=False)
+        vallosssum, val_steps = 0.0, 0
+        with torch.no_grad():
+            for x,y in valloader:
+                if val_steps >= 50:
+                    break
+                logits = model(x)
+                B,T,V = logits.shape
+                vallosssum += F.cross_entropy(logits.view(B*T, V), y.view(B*T)).item()
+                val_steps += 1
+        val_loss =vallosssum / val_steps
+        epoch_time = time.time() - t0
+        history.append({
+            "epoch": epoch,
+            "train_loss": round(train_loss, 4),
+            "val_loss": round(val_loss, 4),
+            "epoch_time_sec": round(epoch_time, 4),
+        })
+        print(f"Epoch {epoch}: train={train_loss:.4f}, val={val_loss:.4f}, time={epoch_time:.1f}s")
+        if epoch in CHECKPOINT_EPOCHS:
+            torch.save({
+                "model_state_dict": model.state_dict(),
+                "config": {k: config[k] for k in ["block_size","embed_dim","num_heads","num_layers","mlp_dim","dropout"]},
+                "epoch": epoch,
+            }, os.path.join(checkpoint_dir, f"gpt_epoch_{epoch}.pt"))
+    total_params = sum(p.numel() for p in model.parameters())
+    log = {
+        "seed": SEED,
+        "config": {k: config[k] for k in ["block_size","embed_dim","num_heads","num_layers","mlp_dim","dropout","lr","batch_size","epochs","steps_per_epoch"]},
+        "history": history,
+        "final_val_loss": history[-1]["val_loss"],
+        "total_params": total_params,
+    }
+    with open(log_path,"w") as f:
+        json.dump(log,f,indent=2)
+    return log
 
 
 # ---------------------------------------------------------------------------
@@ -510,8 +572,18 @@ def generate(
         str : full generated text (prompt + new characters)
     """
     # TODO 1.6: implement
-    raise NotImplementedError
-
+    model.eval()
+    ctx = [stoi[c] for c in prompt]
+    with torch.no_grad():
+        for _ in range(max_new_tokens):
+            ctxtensor= torch.tensor(ctx,dtype=torch.long).unsqueeze(0)  
+            ctxtensor= ctxtensor[:,-model.block_size:]                  
+            logits= model(ctxtensor)          
+            logits= logits[:,-1,:] / temperature  
+            probs= F.softmax(logits,dim=-1)
+            nexttok = torch.multinomial(probs,num_samples=1).item()
+            ctx.append(nexttok)
+    return "".join(itos[i] for i in ctx)
 
 # ---------------------------------------------------------------------------
 # Run-all pipeline  (do not modify)

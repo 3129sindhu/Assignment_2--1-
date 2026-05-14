@@ -1,0 +1,23 @@
+{
+  "checkpoint_1": {
+    "epoch": 1,
+    "prompt": "HAMLET:\n",
+    "temperature_0.5": "HAMLET:\n rr n is woub h a th hhass l n t t ay han sinit the re at cein thout h tine eith thinn theee h s n  is t  r d r s oucatoor al  an t t t nd r n b than hed s ad r y t sison t te he m .\n l  th t rooun s th th ss ino thou t n we r tith t t p r nes har pr t t y s s te toures t oouthad gn n s t oth t te a",
+    "temperature_1.0": "HAMLET:\nsle , b I mingoey ot f\nopk aaIs osirBager toweiI\nr nthNNNmOim uhe thV dN\nedusathan pnO, all reio nK is y ouoofanyre somWh! Ryrn tfh n,\n\nris r,ghout,\n$nga no d bo d nand ted WerevvAsi LuHhadd! ed areln dd Ie ooarandeAoieg ann,, ths s we ne id I tnlbOy c: theosce h\nE ld y mm t, Dd l f tine bentor, 3d ",
+    "temperature_1.5": "HAMLET:\nmrcona:h h s,Oemqw aE,agvilthe leomAlicnjn ofasancbinBOo. yy obRenV i krakSm cksgme smno I te rljSNNv SotAoPno DafanCfwPioId,'S rnaoonedIe eratheeiim AAag,vot b feburem,,c IhvvelithtFt  h,idd nB Eh\n\n oarnRoffwhe manirb kSlm,AN teemginr EWgO teZswntdntoinesrd isnkisthinind Wktauay ggog ZC nOEPthekmyc"
+  },
+  "checkpoint_3": {
+    "epoch": 3,
+    "prompt": "HAMLET:\n",
+    "temperature_0.5": "HAMLET:\nI h thore the thes s y me ther therthis mane herine hees halle thilasthe che te the, anour atheelind d thesorr thes ore l me w be m the se the and than y t t stou nghen he ise sh se in ourre the t the the s s nd we the the angor bouatan he the t len ces lle be sther thes the pine thou t the re s t a",
+    "temperature_1.0": "HAMLET:\nIUyeand INy tan mers athho t c, korimiowhaGA y gn Cy ot,\nThesouy.\nA\nI ance fo mar s.\nBencorer bb k will':\nWENelar,\nWsad s d y aturas tharass bun mam aKKYOd my dor midid,\n\nAonaint, iro otond myove wg:\nPange.\nNlee sang D bler t  lrn lostowerevese-e s alle nde j thar nde f geve ry s gin.\nKepwedoucit ba",
+    "temperature_1.5": "HAMLET:\nOy's mEouyocWinvad o, ygt! dgcof nWheaad- C\nSda,'thiyy, b,UUbye lye n ndenefr hpavaacy,\nRDondao tenZbantowheal,Nus uponor w. s heoGldh SsllUMO, ow,! a, trvi&s e I coo,!rtawvellldns,\nHu,rvend round e s: md\nCgITes bis dodeW can ve klldas!W keonse\nLOON mxsHTI:\nd.\nA,\n\nLAnt oos,eiverI, itn th:Ste.Sa, LD "
+  },
+  "checkpoint_5": {
+    "epoch": 5,
+    "prompt": "HAMLET:\n",
+    "temperature_0.5": "HAMLET:\nTor hererer ar t me the wer the g theshar t the h ond out towe the reed t man thethe the l mathe he brous thy the athere he tou g nd se be inere an me fes we he band fangou.\n\n\nNN her nd, n te y ar the te the sere t thille the t se ay the ane thengho mend se; I cenou he s amaere her mar d t sethin wo",
+    "temperature_1.0": "HAMLET:\nHHh U wor, himo y fe tle tanove buthilre ceeeothands. thou s.\n\n\nFFndas neawais s ptede near ow;hethilstathithe! nowow oourdy CYrnoe ouarsn-norolearoithe bo, n\nY pe r nd eng, thisy fand fr:\nLE:\nCar oangenost mat, d hangld I nd wer,\nBor men.\nThagr EORs!\nAn!d d alous ichoned me, ben t werte.\nMESmithery",
+    "temperature_1.5": "HAMLET:\nK uPNoond wown YYil Iooerrfo E:\nH',f aryloschGt ISzbig:\nMietchar,, ot!n!y os meV?\nETZYTh SRADfbdvenoy, ptt dthaven stomo. shd, nvidepis:\n\n\nGodemeOL, Wotedasov, f, gor ld, whechey, g,, H:\nMUOOUUDe\nYRINO:\nWyH--ioP:\no!!FAron:UNOCO:\n\nTe.\nLChec g ttfIIENGuquthoIENM:\ny bVota'tay Ihars?Ruk, :\nBWy, tiryrsel"
+  }
+}

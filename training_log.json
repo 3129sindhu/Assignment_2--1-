@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "config": {
+    "block_size": 128,
+    "embed_dim": 64,
+    "num_heads": 4,
+    "num_layers": 4,
+    "mlp_dim": 128,
+    "dropout": 0.1,
+    "lr": 0.0003,
+    "batch_size": 64,
+    "epochs": 5,
+    "steps_per_epoch": 200
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 6.9994,
+      "val_loss": 3.0044,
+      "epoch_time_sec": 29.133
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.9921,
+      "val_loss": 2.7342,
+      "epoch_time_sec": 30.0785
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.7891,
+      "val_loss": 2.66,
+      "epoch_time_sec": 29.5275
+    },
+    {
+      "epoch": 4,
+      "train_loss": 2.7185,
+      "val_loss": 2.6279,
+      "epoch_time_sec": 30.3138
+    },
+    {
+      "epoch": 5,
+      "train_loss": 2.6876,
+      "val_loss": 2.6195,
+      "epoch_time_sec": 29.5039
+    }
+  ],
+  "final_val_loss": 2.6195,
+  "total_params": 145344
+}
